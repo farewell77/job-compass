@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { EnvError } from '@/server/env'
+import { resolveKnownError } from '@/server/error-mapping'
 
 export function ok<T>(data: T, status = 200): NextResponse {
   return NextResponse.json({ ok: true, data }, { status })
@@ -13,6 +14,13 @@ export function handleRouteError(error: unknown, scope: string): NextResponse {
   if (error instanceof EnvError) {
     return fail('INTERNAL_ERROR', error.message, 500)
   }
+
+  const known = resolveKnownError(error)
+  if (known) {
+    console.error(`[api] ${scope}: ${known.code}`)
+    return fail(known.code, known.message, known.status)
+  }
+
   console.error(`[api] ${scope}:`, error instanceof Error ? error.message : 'unknown error')
   return fail('INTERNAL_ERROR', ERROR_MESSAGES.INTERNAL_ERROR, 500)
 }
