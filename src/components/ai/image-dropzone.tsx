@@ -78,6 +78,7 @@ export function ImageDropzone({ image, busy, error, onSelect, onClear }: ImageDr
       {image ? (
         <div>
           <div style={{ position: 'relative' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- blob 预览无法交由 next/image 优化 */}
             <img
               src={image.previewUrl}
               alt="待识别的招聘截图"
