@@ -1,0 +1,56 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+
+# Local environment files; keep the documented example
+.env
+.env.*
+!.env.example
+
+# Local databases
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db.bak*
+prisma/*.sqlite
+prisma/*.sqlite3
+
+# Logs, caches and generated files
+*.log
+*.tsbuildinfo
+.pnpm-store/
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+.codeartsdoer/
+.arts/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated video and QA output
+video*/out/
+video*/.showreel-editor/
+
+# Local-only materials excluded from the public source repository
+backup/
+codearts_proof/
+video/
+video-src/
+test-sample.png
+scripts/restore-ui.ps1
+scripts/restore-ui.sh
+docs/ai-eval/
+docs/ai-onboarding-codearts.md
+docs/api-usage-matrix.md
+docs/backend-changes-v2.md
+docs/d-ai-handoff.md
+docs/交接-*.md
+docs/人物生成提示词.md
+docs/求职罗盘-*.md

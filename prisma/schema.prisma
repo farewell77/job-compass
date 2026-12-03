@@ -1,0 +1,94 @@
+// 求职罗盘数据模型
+// SQLite 使用 String / Int / Boolean / DateTime，结构化内容以字符串序列化存储
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  contactEmail String?
+  passwordHash String
+  education    String?
+  major        String?
+  graduateYear Int?
+  resumeText   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  applications  Application[]
+  interviews    Interview[]
+  prepQuestions PrepQuestion[]
+}
+
+model Application {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  companyName   String
+  jobTitle      String
+  channel       String
+  jdText        String?
+  salaryRange   String?
+  location      String?
+  status        String    @default("待投递")
+  statusHistory String    @default("[]")
+  tags          String    @default("")
+  note          String?
+  appliedAt     DateTime?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  interviews    Interview[]
+  prepQuestions PrepQuestion[]
+
+  @@index([userId, status])
+  @@index([userId, updatedAt])
+}
+
+model Interview {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  round         Int?
+  interviewType String
+  scheduledAt   DateTime
+  duration      Int?
+  format        String
+  location      String?
+  status        String      @default("待确认")
+  feedback      String?
+  result        String?
+
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([userId, scheduledAt])
+  @@index([applicationId])
+}
+
+model PrepQuestion {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  questions     String
+  model         String
+  generatedAt   DateTime    @default(now())
+
+  @@index([userId, applicationId])
+}
